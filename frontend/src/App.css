@@ -1,0 +1,97 @@
+.App {
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.App-header {
+  background-color: #282c34;
+  padding: 20px;
+  color: white;
+  min-height: auto;
+}
+
+.App-header h1 {
+  margin: 0 0 20px 0;
+}
+
+.view-toggle {
+  margin-top: 10px;
+}
+
+.view-toggle button {
+  margin: 0 10px;
+  padding: 10px 20px;
+  background-color: #61dafb;
+  color: #282c34;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.view-toggle button:hover {
+  background-color: #21b4d6;
+}
+
+main {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.form-group input, .form-group select, .form-group button {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.form-group button {
+  background-color: #61dafb;
+  color: #282c34;
+  border: none;
+  cursor: pointer;
+}
+
+.form-group button:hover {
+  background-color: #21b4d6;
+}
+
+.form-group button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.attendance-list {
+  text-align: left;
+  margin-top: 20px;
+}
+
+.attendance-list ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.attendance-list li {
+  background-color: #f0f0f0;
+  margin: 5px 0;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.admin-panel, .student-view {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.admin-panel h2, .student-view h2 {
+  color: #282c34;
+  margin-top: 0;
+}

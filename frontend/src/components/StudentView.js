@@ -9,7 +9,7 @@ const StudentView = ({ account }) => {
 
   const getAttendance = async () => {
     try {
-      const contract = getContract();
+      const contract = getContract() || window.contract;
       if (!contract) return setMessage('Wallet not connected');
 
       if (!studentId.trim()) return setMessage('Enter a valid Student ID');

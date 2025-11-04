@@ -1,8 +1,8 @@
 import { ethers } from 'ethers';
-import { CONTRACT_ABI } from './abi'; // make sure abi.js is in the same folder or adjust path
+import { CONTRACT_ABI } from '../abi'; // make sure abi.js is in the same folder or adjust path
 
 // Replace this with your deployed contract address
-const CONTRACT_ADDRESS = '0x5FbDB2315678afecb367f032d93F642f64180aa3';
+const CONTRACT_ADDRESS = '0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512';
 
 let provider = null;
 let signer = null;
@@ -35,7 +35,14 @@ export const connectWallet = async () => {
 };
 
 export const getContract = () => {
-  if (!contract) throw new Error('Contract not initialized. Call connectWallet first.');
+  if (!contract) {
+    // Try to get from global window object as fallback
+    if (window.contract) {
+      contract = window.contract;
+      return contract;
+    }
+    throw new Error('Contract not initialized. Call connectWallet first.');
+  }
   return contract;
 };
 

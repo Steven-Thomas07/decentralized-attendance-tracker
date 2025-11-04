@@ -17,7 +17,7 @@ const AdminPanel = ({ account }) => {
 
   const markAttendance = async () => {
     try {
-      const contract = getContract();
+      const contract = getContract() || window.contract;
       if (!contract) return setMessage('Wallet not connected');
 
       const tx = await contract.markAttendance(studentId, courseCode, isPresent, ipfsHash);
@@ -31,7 +31,7 @@ const AdminPanel = ({ account }) => {
 
   const batchMarkAttendance = async () => {
     try {
-      const contract = getContract();
+      const contract = getContract() || window.contract;
       if (!contract) return setMessage('Wallet not connected');
 
       const studentIdsArray = batchStudentIds.split(',').map(s => s.trim()).filter(Boolean);
@@ -52,7 +52,7 @@ const AdminPanel = ({ account }) => {
 
   const getCourseAttendance = async () => {
     try {
-      const contract = getContract();
+      const contract = getContract() || window.contract;
       if (!contract) return setMessage('Wallet not connected');
 
       if (!courseCode) return setMessage('Enter course code');
@@ -74,7 +74,7 @@ const AdminPanel = ({ account }) => {
         <h3>Mark Attendance</h3>
         <input placeholder="Student ID" value={studentId} onChange={e => setStudentId(e.target.value)} />
         <input placeholder="Course Code" value={courseCode} onChange={e => setCourseCode(e.target.value)} />
-        <select value={isPresent} onChange={e => setIsPresent(e.target.value === 'true')}>
+        <select value={isPresent.toString()} onChange={e => setIsPresent(e.target.value === 'true')}>
           <option value="true">Present</option>
           <option value="false">Absent</option>
         </select>
